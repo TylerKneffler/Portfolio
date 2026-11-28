@@ -24,7 +24,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && node -e \"['forest.gif','grass-meadow.gif'].forEach(f=>require('fs').rmSync('build/assets/uploads/'+f,{force:true}))\"",
     "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
