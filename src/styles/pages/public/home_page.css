@@ -522,7 +522,8 @@ html, body {
   gap: 8px;
 }
 
-.project-image img {
+.project-image img,
+.project-image .project-gallery-video {
   width: 100%;
   height: 250px;
   object-fit: contain;

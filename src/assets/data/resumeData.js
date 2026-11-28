@@ -145,7 +145,7 @@ export const resumeData = {
       liveUrlLabel: null,
       imageUrl: null,
       imageUrls: [
-        '/Portfolio/assets/uploads/forest-web.gif',
+        '/Portfolio/assets/uploads/forest_walk3.mp4',
         '/Portfolio/assets/uploads/grass-meadow-web.gif'
       ],
       videoUrl: null,
