@@ -475,12 +475,26 @@ function Home() {
                 ) : project.imageUrls && project.imageUrls.length > 0 ? (
                   <div className="project-image project-image-gallery">
                     {project.imageUrls.map((imageUrl, imageIndex) => (
-                      <img
-                        key={imageUrl}
-                        src={imageUrl}
-                        alt={`${project.name} preview ${imageIndex + 1}`}
-                        loading="lazy"
-                      />
+                      /\.(mp4|webm)$/i.test(imageUrl) ? (
+                        <video
+                          key={imageUrl}
+                          className="project-gallery-video"
+                          src={imageUrl}
+                          aria-label={`${project.name} preview ${imageIndex + 1}`}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          preload="auto"
+                        />
+                      ) : (
+                        <img
+                          key={imageUrl}
+                          src={imageUrl}
+                          alt={`${project.name} preview ${imageIndex + 1}`}
+                          loading="lazy"
+                        />
+                      )
                     ))}
                   </div>
                 ) : project.imageUrl && (
