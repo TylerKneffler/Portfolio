@@ -130,8 +130,8 @@ export const resumeData = {
     },
     {
       id: 14,
-      name: 'Custom Game Engine',
-      description: 'Custom game engine built with custom graphics rendering, scene management, component architecture, and integrated editor.',
+      name: 'Custom Engine',
+      description: 'Custom engine built with custom graphics rendering, scene management, component architecture, and integrated editor.',
       technologies: ['C++'],
       highlights: [
         'Architected a modular engine core with component-based entity system for flexible game object design',
