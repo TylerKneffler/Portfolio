@@ -6,7 +6,7 @@ import '../styles/components/header.css';
 
 function Header() {
   const location = useLocation();
-  const { generateNewGalaxies, activeSection } = useGalaxyContext();
+  const { generateNewGalaxies, activeSection, contentHidden, toggleContentHidden } = useGalaxyContext();
   
   // Only show galaxy selector on home page
   const isHomePage = location.pathname === '/';
@@ -38,6 +38,50 @@ function Header() {
     // No automatic timeout; user must dismiss.
     return undefined;
   }, [isHomePage]);
+
+  // Hide the page content (not the header) so the sky can be explored freely
+  useEffect(() => {
+    document.body.classList.toggle('portfolio-hidden', isHomePage && contentHidden);
+    return () => document.body.classList.remove('portfolio-hidden');
+  }, [isHomePage, contentHidden]);
+
+  // The two round sky buttons, shared by the desktop nav and the mobile menu
+  const skyButtons = (tabIndex) => (
+    <>
+      <button
+        className="galaxy-btn"
+        onClick={() => { generateNewGalaxies(); setMobileMenuOpen(false); }}
+        title="Travel somewhere new"
+        aria-label="Travel to a random place in space"
+        data-tip="Travel somewhere new"
+        tabIndex={tabIndex}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="2" fill="#ffffff" />
+          <path d="M4.5 12c0 .276-.224.5-.5.5S3.5 12.276 3.5 12 3.724 11.5 4 11.5s.5.224.5.5z" fill="#ffffff" opacity="0.9" />
+          <path d="M20.5 12c0 .276-.224.5-.5.5s-.5-.224-.5-.5.224-.5.5-.5.5.224.5.5z" fill="#ffffff" opacity="0.9" />
+          <path d="M12 4.5c.276 0 .5-.224.5-.5S12.276 3.5 12 3.5s-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
+          <path d="M12 20.5c.276 0 .5-.224.5-.5s-.224-.5-.5-.5-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
+          <path d="M7.5 7.5l-.7-.7M16.2 16.2l-.7-.7M16.2 7.8l-.7.7M7.5 16.5l-.7.7" stroke="#ffffff" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
+        </svg>
+      </button>
+      <button
+        className={`galaxy-btn${contentHidden ? ' is-active' : ''}`}
+        onClick={() => { toggleContentHidden(); setMobileMenuOpen(false); }}
+        title={contentHidden ? 'Show portfolio' : 'Hide portfolio'}
+        aria-label={contentHidden ? 'Show portfolio content' : 'Hide portfolio content to explore the sky'}
+        aria-pressed={contentHidden}
+        data-tip={contentHidden ? 'Show portfolio' : 'Hide portfolio'}
+        tabIndex={tabIndex}
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z" stroke="#ffffff" strokeWidth="1.4" strokeLinejoin="round" opacity="0.9" />
+          <circle cx="12" cy="12" r="2.4" fill="#ffffff" />
+          {!contentHidden && <path d="M5 19L19 5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />}
+        </svg>
+      </button>
+    </>
+  );
 
   // Dismiss handler: hide popup and persist dismissal so it won't show again
   const dismissPopup = () => {
@@ -114,30 +158,11 @@ function Header() {
           </ul>
           {isHomePage && (
             <div className="galaxy-control">
-              <button
-                className="galaxy-btn"
-                onClick={generateNewGalaxies}
-                title="Generate New Galaxy"
-                aria-label="Generate New Galaxy"
-                aria-describedby="galaxy-tooltip"
-                tabIndex={mobileMenuOpen ? -1 : 0}
-              >
-                {/* Inline black-and-white SVG galaxy/star icon */}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                  <circle cx="12" cy="12" r="2" fill="#ffffff" />
-                  <path d="M4.5 12c0 .276-.224.5-.5.5S3.5 12.276 3.5 12 3.724 11.5 4 11.5s.5.224.5.5z" fill="#ffffff" opacity="0.9" />
-                  <path d="M20.5 12c0 .276-.224.5-.5.5s-.5-.224-.5-.5.224-.5.5-.5.5.224.5.5z" fill="#ffffff" opacity="0.9" />
-                  <path d="M12 4.5c.276 0 .5-.224.5-.5S12.276 3.5 12 3.5s-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
-                  <path d="M12 20.5c.276 0 .5-.224.5-.5s-.224-.5-.5-.5-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
-                  <path d="M7.5 7.5l-.7-.7M16.2 16.2l-.7-.7M16.2 7.8l-.7.7M7.5 16.5l-.7.7" stroke="#ffffff" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
-                </svg>
-                {/* Accessible label for screen readers */}
-                <span id="galaxy-tooltip" className="sr-only">Generate a new galaxy background</span>
-              </button>
+              {skyButtons(mobileMenuOpen ? -1 : 0)}
 
               {showPopup && (
                 <div className="galaxy-popup" role="status" aria-live="polite">
-                  <span>Tap the star to generate a new galaxy</span>
+                  <span>Tap the star to travel somewhere new</span>
                   <button className="galaxy-popup__close" aria-label="Dismiss" onClick={dismissPopup}>×</button>
                 </div>
               )}
@@ -182,24 +207,7 @@ function Header() {
             </ul>
             {isHomePage && (
               <div className="galaxy-control mobile">
-                <button
-                  className="galaxy-btn"
-                  onClick={generateNewGalaxies}
-                  title="Generate New Galaxy"
-                  aria-label="Generate New Galaxy"
-                  aria-describedby="galaxy-tooltip"
-                  tabIndex={mobileMenuOpen ? 0 : -1}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                    <circle cx="12" cy="12" r="2" fill="#ffffff" />
-                    <path d="M4.5 12c0 .276-.224.5-.5.5S3.5 12.276 3.5 12 3.724 11.5 4 11.5s.5.224.5.5z" fill="#ffffff" opacity="0.9" />
-                    <path d="M20.5 12c0 .276-.224.5-.5.5s-.5-.224-.5-.5.224-.5.5-.5.5.224.5.5z" fill="#ffffff" opacity="0.9" />
-                    <path d="M12 4.5c.276 0 .5-.224.5-.5S12.276 3.5 12 3.5s-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
-                    <path d="M12 20.5c.276 0 .5-.224.5-.5s-.224-.5-.5-.5-.5.224-.5.5.224.5.5.5z" fill="#ffffff" opacity="0.7" />
-                    <path d="M7.5 7.5l-.7-.7M16.2 16.2l-.7-.7M16.2 7.8l-.7.7M7.5 16.5l-.7.7" stroke="#ffffff" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.85" />
-                  </svg>
-                  <span id="galaxy-tooltip" className="sr-only">Generate a new galaxy background</span>
-                </button>
+                {skyButtons(mobileMenuOpen ? 0 : -1)}
               </div>
             )}
           </nav>

@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Hls from 'hls.js';
 import { useResumeData } from '../../hooks/useResumeData';
-import GalaxyBackground from '../../components/Galaxy/GalaxyBackground';
-import ParallaxGalaxyBackground from '../../components/Galaxy/ParallaxGalaxyBackground';
+import SpaceBackground from '../../components/Space/SpaceBackground';
 import { useGalaxyContext } from '../../contexts/GalaxyContext';
 import '../../styles/pages/public/home_page.css';
 
@@ -366,56 +365,8 @@ function Home() {
 
   return (
     <div className="home-container">
-      {/* Galaxy Background - Two Galaxies (fixed position) */}
-      <ParallaxGalaxyBackground strength={0} smoothness={0.12} pixelCap={20000}>
-        {/* Galaxy backgrounds below overlay */}
-        {(() => {
-          // Double cameraDistance for mobile views
-          const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
-          const starfieldCameraDistance = isMobile ? 2000 : 1000;
-          const mainCameraDistance = isMobile ? 6000 : 3000;
-          const pixelRatio = isMobile ? 1 : 0.75;
-          return (
-            <>
-              <GalaxyBackground
-                key={selectedGalaxies.starfield}
-                galaxyType={selectedGalaxies.starfield}
-                animate={true}
-                opacity={0.5}
-                cameraDistance={starfieldCameraDistance}
-                rotationSpeed={0.00001}
-                includeStarfield={true}
-                zIndex={0}
-                pixelRatio={pixelRatio}
-              />
-              {/* Actual galaxy structure */}
-              <GalaxyBackground
-                key={selectedGalaxies.main}
-                galaxyType={selectedGalaxies.main}
-                animate={true}
-                opacity={0.9}
-                cameraDistance={mainCameraDistance}
-                rotationSpeed={0.00003}
-                includeStarfield={false}
-                zIndex={0}
-                pixelRatio={pixelRatio}
-              />
-            </>
-          );
-        })()}
-        {/* Black overlay for dimming effect */}
-        <div className="black-overlay" style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
-          background: 'black',
-          opacity: 0,
-          zIndex: 1,
-          pointerEvents: 'none',
-        }} />
-      </ParallaxGalaxyBackground>
+      {/* Pixel-art space background (fixed position) */}
+      <SpaceBackground galaxyId={selectedGalaxies.main} />
 
       {/* Hero Section */}
       <section 

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import GalaxyBackground from '../../components/Galaxy/GalaxyBackground';
+import SpaceBackground from '../../components/Space/SpaceBackground';
 
 function NotFound() {
   return (
@@ -17,17 +17,8 @@ function NotFound() {
       position: 'relative',
       overflow: 'hidden'
     }}>
-      {/* Empty space galaxy background */}
-      <GalaxyBackground
-        galaxyType="empty_space"
-        animate={true}
-        opacity={0.6}
-        cameraDistance={3000}
-        rotationSpeed={0.0001}
-        includeStarfield={true}
-        zIndex={0}
-        parallaxStrength={0.02}
-      />
+      {/* Pixel-art space background */}
+      <SpaceBackground galaxyId="m104" />
 
       {/* 404 Content */}
       <div style={{

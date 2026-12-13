@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState } from 'react';
+import { GALAXY_IDS, TOUR_IDS } from '../components/Space/catalog';
 
 const GalaxyContext = createContext();
 
@@ -10,49 +11,56 @@ export const useGalaxyContext = () => {
   return context;
 };
 
+// A random stop on the tour: galaxies, nebulae, planets, famous stars
+const pickPlace = (exclude) => {
+  const options = TOUR_IDS.filter((id) => id !== exclude);
+  return options[Math.floor(Math.random() * options.length)];
+};
+
 export const GalaxyProvider = ({ children }) => {
-  // Available galaxy types from the factory
-  const galaxyTypes = [
-    'spiral', 'milky_way', 'whirlpool',
-    'elliptical', 'elliptical_giant',
-    'ring', 'ring_galaxy',
-    'lenticular',
-    'irregular', 'irregular_lmc', 'irregular_starburst',
-    'dual', 'dual_spirals', 'dual_ellipticals',
-    'peculiar', 'peculiar_antennae',
-    'cluster', 'globular_cluster',
-    'black_hole', 'black_hole_spiral', 'black_hole_elliptical'
-  ];
+  // Featured galaxy for the space background (ids from Space/catalog.js)
+  const galaxyTypes = GALAXY_IDS;
 
-  // Starfield types for background
-  const starfieldTypes = [
-    'star_field', 'star_field_dense', 'star_field_sparse'
-  ];
-
-  // Random galaxy selection - now changeable
+  // Where the space background's camera is headed (ids from Space/catalog.js).
+  // ?place=<id> in the URL pins the starting point (handy for sharing a view);
+  // ?galaxy=<id> still works.
   const [selectedGalaxies, setSelectedGalaxies] = useState(() => {
-    return {
-      starfield: starfieldTypes[Math.floor(Math.random() * starfieldTypes.length)],
-      main: galaxyTypes[Math.floor(Math.random() * galaxyTypes.length)]
-    };
+    let requested = null;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      requested = params.get('place') || params.get('galaxy');
+    } catch (e) {
+      // ignore
+    }
+    const known = requested && (TOUR_IDS.includes(requested) || requested === 'earth' || requested.startsWith('star:'));
+    return { main: known ? requested : pickPlace() };
   });
+
+  // Hides the page content so the sky can be explored unobstructed
+  // (?explore=1 starts that way)
+  const [contentHidden, setContentHidden] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('explore') === '1';
+    } catch (e) {
+      return false;
+    }
+  });
+  const toggleContentHidden = () => setContentHidden((hidden) => !hidden);
 
   // Active section for navigation highlighting
   const [activeSection, setActiveSection] = useState('hero');
 
-  // Function to generate new random galaxies
+  // Travel to a different random place each time
   const generateNewGalaxies = () => {
-    setSelectedGalaxies({
-      starfield: starfieldTypes[Math.floor(Math.random() * starfieldTypes.length)],
-      main: galaxyTypes[Math.floor(Math.random() * galaxyTypes.length)]
-    });
+    setSelectedGalaxies((current) => ({ main: pickPlace(current.main) }));
   };
 
   const value = {
     selectedGalaxies,
     generateNewGalaxies,
     galaxyTypes,
-    starfieldTypes,
+    contentHidden,
+    toggleContentHidden,
     activeSection,
     setActiveSection
   };

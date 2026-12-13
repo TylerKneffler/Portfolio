@@ -1,0 +1,57 @@
+.space-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #000;
+  overflow: hidden;
+}
+
+.space-background__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.space-background__caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  max-width: min(70vw, 520px);
+  text-align: left;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.5);
+  text-shadow: 0 0 4px #000, 0 0 2px #000;
+  transition: color 0.3s ease;
+}
+
+.space-background__caption.is-focused {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.space-background__title {
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.space-background__hint {
+  opacity: 0.6;
+}
+
+@media (max-width: 768px), (hover: none) {
+  .space-background__hint {
+    display: none;
+  }
+  .space-background__caption {
+    font-size: 10px;
+  }
+}
+
+.space-background__target {
+  color: rgba(255, 255, 255, 0.95);
+}

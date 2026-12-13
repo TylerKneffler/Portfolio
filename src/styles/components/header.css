@@ -222,7 +222,7 @@
 
 /* Tooltip for galaxy button */
 .galaxy-btn::after {
-  content: "New galaxy";
+  content: attr(data-tip);
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;
@@ -303,8 +303,8 @@
 /* Transient popup hint that appears near the galaxy button on page load */
 .galaxy-popup {
   position: absolute;
-  /* sit to the left under the button; moved 20px to the right */
-  right: -15px;
+  /* sit under the star button, which is the first of the two round buttons */
+  right: 39px;
   top: calc(100% + 8px);
   transform: none;
   /* more opaque white per request */
@@ -350,6 +350,27 @@
 /* Make the close button area overlap under the right edge of the galaxy button */
 .galaxy-control {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 28px; /* buttons carry a -18px right margin, so this reads as 10px */
+}
+
+.galaxy-btn.is-active {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* "Hide portfolio": fade out everything but the header and the sky */
+.home-container > :not(.space-background),
+footer {
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+body.portfolio-hidden .home-container > :not(.space-background),
+body.portfolio-hidden footer {
+  /* !important: the page sections set these inline */
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .galaxy-popup__close {
