@@ -1,5 +1,6 @@
 // src/components/Header.js
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { useGalaxyContext } from '../contexts/GalaxyContext';
 import '../styles/components/header.css';
@@ -205,14 +206,15 @@ function Header() {
                 </li>
               ))}
             </ul>
-            {isHomePage && (
-              <div className="galaxy-control mobile">
-                {skyButtons(mobileMenuOpen ? 0 : -1)}
-              </div>
-            )}
           </nav>
         </div>
       </div>
+      {/* On small screens the two sky buttons float at the bottom right.
+          Portalled to <body> so the header cannot clip or offset them. */}
+      {isHomePage && !mobileMenuOpen && createPortal(
+        <div className="galaxy-control galaxy-control--floating">{skyButtons(0)}</div>,
+        document.body
+      )}
     </header>
   );
 }

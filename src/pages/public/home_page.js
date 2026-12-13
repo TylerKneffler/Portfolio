@@ -58,7 +58,7 @@ function ProjectVideoPlayer({ videoUrl, thumbnailUrl, projectName }) {
 
 function Home() {
   // Get selected galaxies and active section from context
-  const { selectedGalaxies, setActiveSection } = useGalaxyContext();
+  const { selectedGalaxies, setActiveSection, contentHidden } = useGalaxyContext();
 
   // Fetch resume data
   const { resumeData, loading, error } = useResumeData();
@@ -366,7 +366,7 @@ function Home() {
   return (
     <div className="home-container">
       {/* Pixel-art space background (fixed position) */}
-      <SpaceBackground galaxyId={selectedGalaxies.main} />
+      <SpaceBackground galaxyId={selectedGalaxies.main} explore={contentHidden} />
 
       {/* Hero Section */}
       <section 

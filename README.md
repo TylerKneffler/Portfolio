@@ -59,7 +59,7 @@ Built with ❤️ by Tyler Kneffler
 
 The pixel-art background (`src/components/Space/`) is a small map of real space that the camera flies through: 41,488 real stars (to magnitude 8, with distances), the planets at today's positions, and the nebulae and galaxies in `catalog.js` at their measured positions and sizes. Planet sizes are exaggerated and galaxy/nebula shapes are generated models, not images.
 
-- Drag to look around, click an object to travel to it, Esc returns to Earth. The star button in the header travels to a random place; the eye button hides the page content.
+- Drag to look around, click an object to travel to it, Esc returns to Earth. The star button in the header travels to a random place; the eye button hides the page content, which also shows the caption and, on touch screens, enables steering the sky.
 - Star data: [HYG Database v4.1](https://github.com/astronexus/HYG-Database) by David Nash, licensed CC BY-SA 4.0.
 - To rebuild `public/assets/space/stars.bin` and `namedStars.json`, download `hygdata_v41.csv` and run `node scripts/build-stars.mjs <path-to-csv> [magnitudeLimit]`.
 - Append `?place=<id>` to the URL to open at a specific place (ids are in `catalog.js`; named stars are `star:<Name>`).

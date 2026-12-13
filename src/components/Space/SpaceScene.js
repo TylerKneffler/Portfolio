@@ -101,6 +101,7 @@ export default class SpaceScene {
     this.onInfo = onInfo || (() => {});
     this.onHover = onHover || (() => {});
     this.hovered = null;
+    this.explore = false;
     this.lastHover = 0;
     this.interactive = interactive;
     this.brightness = brightness;
@@ -164,6 +165,11 @@ export default class SpaceScene {
 
     this.frame = this.frame.bind(this);
     this.raf = requestAnimationFrame(this.frame);
+  }
+
+  setExplore(on) {
+    this.explore = !!on;
+    if (!on && this.drag && this.onUp) this.drag = null;
   }
 
   addPlace(place) {
@@ -822,7 +828,8 @@ export default class SpaceScene {
 
     this.drag = null;
     this.onDown = (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      // A mouse always works; touch only steers while the page is hidden.
+      if (e.pointerType === 'mouse' ? e.button !== 0 : !this.explore || !e.isPrimary) return;
       if (!this.isSky(e.target)) return;
       this.drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
     };

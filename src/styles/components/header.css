@@ -92,11 +92,6 @@
     background: rgba(255,255,255,0.22);
     color: #fff;
   }
-  .galaxy-control.mobile {
-    margin-top: 12px;
-    display: flex;
-    justify-content: center;
-  }
 }
 /* Navigation links styling */
 .site-header__nav-list {
@@ -401,4 +396,32 @@ body.portfolio-hidden footer {
 
 @media (max-width: 768px) {
   .galaxy-popup { right: 60px; font-size: 12px; padding: 8px 10px; }
+}
+
+/* Floating sky buttons: small screens only, bottom right */
+.galaxy-control--floating {
+  display: none;
+}
+@media (max-width: 900px) {
+  .galaxy-control--floating {
+    display: flex;
+    position: fixed;
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    z-index: 1100;
+  }
+  .galaxy-control--floating .galaxy-btn {
+    margin-right: 0;
+    background: rgba(20, 20, 24, 0.72);
+  }
+  .galaxy-control--floating .galaxy-btn.is-active {
+    background: rgba(90, 90, 100, 0.8);
+  }
+}
+
+/* While the portfolio is hidden, touches steer the sky instead of scrolling */
+body.portfolio-hidden,
+body.portfolio-hidden * {
+  touch-action: none;
 }
