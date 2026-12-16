@@ -1,0 +1,285 @@
+/* Project media gallery (src/components/ProjectMedia.js) */
+
+.project-media {
+  flex: 0 0 46%;
+  min-width: 0;
+}
+
+/* Fixed frame: the card stays the same height whatever is showing */
+.project-media__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b0b0b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  touch-action: pan-y;
+}
+
+.project-media__open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent center / contain no-repeat;
+  color: #ffffff;
+  cursor: zoom-in;
+  animation: projectMediaIn 0.3s ease;
+}
+
+.project-media__open img,
+.project-media__open video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-media__play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  transition: background-color 0.2s ease;
+}
+
+.project-media__open:hover .project-media__play {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.project-media__arrow,
+.project-media__pause {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.project-media__arrow:hover,
+.project-media__pause:hover {
+  background: rgba(60, 60, 60, 0.9);
+}
+
+.project-media__arrow {
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  padding-bottom: 4px;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.project-media__arrow--prev { left: 10px; }
+.project-media__arrow--next { right: 10px; }
+
+.project-media__pause {
+  right: 10px;
+  bottom: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 0.65rem;
+}
+
+/* With a mouse, controls over the picture appear on hover or focus */
+@media (hover: hover) {
+  .project-media__stage .project-media__arrow,
+  .project-media__stage .project-media__pause {
+    opacity: 0;
+  }
+
+  .project-media__stage:hover .project-media__arrow,
+  .project-media__stage:hover .project-media__pause,
+  .project-media__stage:focus-within .project-media__arrow,
+  .project-media__stage:focus-within .project-media__pause {
+    opacity: 1;
+  }
+}
+
+.project-media__info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 2px;
+  color: #aaaaaa;
+  font-size: 0.85rem;
+}
+
+.project-media__info span:last-child {
+  flex-shrink: 0;
+}
+
+.project-media__thumbs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.project-media__thumb {
+  position: relative;
+  flex: 0 0 96px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #1a1a1a;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.project-media__thumb:hover {
+  opacity: 0.85;
+}
+
+.project-media__thumb.is-active {
+  border-color: #ffffff;
+  opacity: 1;
+}
+
+.project-media__thumb img,
+.project-media__thumb video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-media__thumb-icon {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  color: #ffffff;
+  font-size: 0.65rem;
+  text-shadow: 0 0 4px #000000;
+}
+
+.project-media button:focus-visible,
+.project-viewer button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+/* Full-size viewer */
+.project-viewer {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 0;
+  background: rgba(0, 0, 0, 0.95);
+  color: #ffffff;
+  font-family: 'Arial', sans-serif;
+}
+
+.project-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-viewer__bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.project-viewer__title {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-viewer__count {
+  color: #aaaaaa;
+  font-size: 0.9rem;
+}
+
+.project-viewer__close {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.project-viewer__close:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.project-viewer__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Centred at its own shape so a click beside it closes the viewer */
+.project-viewer__stage > img,
+.project-viewer__stage > video {
+  position: absolute;
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+}
+
+.project-viewer__stage > video {
+  width: 100%;
+  height: 100%;
+}
+
+.project-viewer .project-media__thumbs {
+  flex-shrink: 0;
+  align-self: center;
+  max-width: 100%;
+}
+
+@keyframes projectMediaIn {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-media__open {
+    animation: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .project-media {
+    flex: none;
+    width: 100%;
+  }
+
+  .project-media__thumb {
+    flex-basis: 76px;
+  }
+
+  .project-viewer {
+    padding: 8px;
+  }
+}

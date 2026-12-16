@@ -418,19 +418,6 @@ html, body {
   backdrop-filter: blur(10px);
 }
 
-/* When a full-width card has no image, stack content vertically so the
-   layout doesn't leave an empty image column */
-.full-width-card.project-card-no-image {
-  flex-direction: column;
-}
-
-/* When a card is marked as having no image, hide the image container so
-   the layout doesn't reserve the image column after an image load error. */
-.project-card-no-image .project-image,
-.project-card[data-image-missing="true"] .project-image {
-  display: none;
-}
-
 .project-card:hover,
 .full-width-card:hover {
   transform: translateY(-5px);
@@ -503,74 +490,9 @@ html, body {
   background-color: #444444;
 }
 
-/* Project Images and Enhanced Layout */
-.project-image {
-  min-width: 350px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease;
-}
-
-.project-image:hover {
-  transform: scale(1.02);
-}
-
-.project-image-gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.project-image img,
-.project-image .project-gallery-video {
-  width: 100%;
-  height: 250px;
-  object-fit: contain;
-  display: block;
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.project-video-thumbnail {
-  position: relative;
-  cursor: pointer;
-  background-color: #000;
-}
-
-.project-video-thumbnail img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  display: block;
-  opacity: 0.75;
-  transition: opacity 0.2s ease;
-}
-
-.project-video-thumbnail:hover img {
-  opacity: 0.9;
-}
-
-.project-video-play-btn {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-  pointer-events: none;
-}
-
-.project-video-player {
-  background: #000;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
 .project-content {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -594,26 +516,6 @@ html, body {
 .project-highlights li {
   margin-bottom: 8px;
   line-height: 1.5;
-}
-
-.project-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.gallery-image {
-  width: 100%;
-  height: 80px;
-  object-fit: cover;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.gallery-image:hover {
-  transform: scale(1.1);
 }
 
 .project-link {
@@ -1052,14 +954,6 @@ html, body {
     padding: 25px;
   }
 
-  .project-card-no-image {
-    grid-template-columns: 1fr !important;
-  }
-  
-  .project-image img {
-    height: 200px;
-  }
-  
   .project-links {
     flex-direction: column;
     gap: 10px;

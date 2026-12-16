@@ -79,9 +79,7 @@ export const resumeData = {
       githubUrl: 'https://github.com/TylerKneffler/WebEffectsLibrary/tree/main/pages/2d_pixel_sandbox',
       liveUrl: 'https://tylerkneffler.github.io/WebEffectsLibrary/pages/2d_pixel_sandbox/',
       liveUrlLabel: 'Open Sandbox',
-      imageUrl: '/Portfolio/assets/uploads/2d_pixel_sandbox.gif',
-      videoUrl: null,
-      videoThumbnailUrl: null,
+      media: [{ src: '/Portfolio/assets/uploads/2d_pixel_sandbox.gif' }],
       year: 2026,
       sortOrder: 0
     },
@@ -102,9 +100,13 @@ export const resumeData = {
       githubUrl: null,
       liveUrl: 'https://store.steampowered.com/app/4505110/DeadNot/',
       liveUrlLabel: 'Steam Page',
-      imageUrl: null,
-      videoUrl: 'https://video.akamai.steamstatic.com/store_trailers/4505110/245853755/c408001f5df51a711d7991c7490af39d0c9cea71/1773196610/hls_264_master.m3u8?t=1773697439',
-      videoThumbnailUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257301344/e904649a3c8bdd907fbfefc4d0ad4a57169ddf75/movie_600x337.jpg?t=1773697439',
+      media: [
+        {
+          src: 'https://video.akamai.steamstatic.com/store_trailers/4505110/245853755/c408001f5df51a711d7991c7490af39d0c9cea71/1773196610/hls_264_master.m3u8?t=1773697439',
+          poster: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257301344/e904649a3c8bdd907fbfefc4d0ad4a57169ddf75/movie_600x337.jpg?t=1773697439',
+          caption: 'Trailer'
+        }
+      ],
       year: 2026,
       sortOrder: 1
     },
@@ -122,34 +124,49 @@ export const resumeData = {
       githubUrl: 'https://github.com/TylerKneffler/WebEffectsLibrary/tree/main/pages/conn_tanks',
       liveUrl: 'https://tylerkneffler.github.io/WebEffectsLibrary/pages/conn_tanks/views/game.html',
       liveUrlLabel: 'Play Game',
-      imageUrl: '/Portfolio/assets/uploads/conn_tanks.gif',
-      videoUrl: null,
-      videoThumbnailUrl: null,
+      media: [{ src: '/Portfolio/assets/uploads/conn_tanks.gif' }],
       year: 2026,
       sortOrder: 2
     },
     {
       id: 14,
       name: 'Custom Engine',
-      description: 'Custom engine built with custom graphics rendering, scene management, component architecture, and integrated editor.',
-      technologies: ['C++'],
+      description: 'C++17 game engine and editor for Windows with DirectX 11, DirectX 12, and Vulkan renderers. The apocalypse scene shown here is an overgrown, abandoned Manhattan built on the engine, with its city layout based on real building data.',
+      technologies: ['C++', 'HLSL', 'DirectX 11', 'DirectX 12', 'Vulkan', 'CMake', 'Python'],
       highlights: [
-        'Architected a modular engine core with component-based entity system for flexible game object design',
-        'Implemented custom graphics rendering system with shader support and multi-layer rendering pipeline',
-        'Developed scene management system with project loading, asset management, and serialization',
-        'Built integrated editor tooling for scene composition, project management, and asset handling',
-        'Created extensible component and script systems for gameplay logic and object behavior'
+        'Built three rendering backends (DirectX 11, DirectX 12, and Vulkan) behind a shared renderer interface, with GPU culling and instanced batching for dense scenes.',
+        'Implemented modern lighting and camera effects: screen-space reflections and global illumination, reflection probes, contact-hardening shadows, volumetric clouds, temporal anti-aliasing, motion blur, and depth of field.',
+        'Generated a Manhattan-scale city of about 45,000 buildings from NYC open data, with streamed terrain, roads, bridges, and foliage, using levels of detail and impostors for distant objects.',
+        'Developed a full editor with a scene hierarchy, prefabs, undo/redo, play mode, animation editing, performance tools, and portable game export.',
+        'Added C++ gameplay scripting with hot reload and VS Code debugging.',
+        'Integrated physics, cloth, and ragdolls (Bullet), skeletal animation with IK, GPU particles and fluids, and spatial audio.',
+        'Created debug views for inspecting triangles and meshes, shown in the second video.'
       ],
       githubUrl: 'https://github.com/TylerKneffler/EngineProject',
       liveUrl: null,
       liveUrlLabel: null,
-      imageUrl: null,
-      imageUrls: [
-        '/Portfolio/assets/uploads/forest_walk3.mp4',
-        '/Portfolio/assets/uploads/grass-meadow-web.gif'
+      media: [
+        {
+          src: '/Portfolio/assets/uploads/apocalypse_reel_fades_1080p.mp4',
+          poster: '/Portfolio/assets/uploads/posters/apocalypse_reel.jpg',
+          caption: 'Apocalypse scene'
+        },
+        {
+          src: '/Portfolio/assets/uploads/apocalypse_reel_views_1080p.mp4',
+          poster: '/Portfolio/assets/uploads/posters/apocalypse_views.jpg',
+          caption: 'Apocalypse scene, engine debug views'
+        },
+        {
+          src: '/Portfolio/assets/uploads/forest_walk3.mp4',
+          poster: '/Portfolio/assets/uploads/posters/forest_walk3.jpg',
+          caption: 'Forest walk'
+        },
+        {
+          src: '/Portfolio/assets/uploads/grass-meadow-web.gif',
+          poster: '/Portfolio/assets/uploads/posters/grass-meadow.jpg',
+          caption: 'Grass meadow'
+        }
       ],
-      videoUrl: null,
-      videoThumbnailUrl: null,
       year: null,
       sortOrder: -1
     },
@@ -167,9 +184,7 @@ export const resumeData = {
       githubUrl: 'https://github.com/TylerKneffler/WebEffectsLibrary',
       liveUrl: null,
       liveUrlLabel: null,
-      imageUrl: '/Portfolio/assets/uploads/WebEffectsLibraryScreenshot.png',
-      videoUrl: null,
-      videoThumbnailUrl: null,
+      media: [{ src: '/Portfolio/assets/uploads/WebEffectsLibraryScreenshot.png' }],
       year: 2026,
       sortOrder: 4
     },
@@ -188,7 +203,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/warrehouse_phone_example.png',
+      media: [{ src: '/Portfolio/assets/uploads/warrehouse_phone_example.png' }],
       year: null,
       sortOrder: 5
     },
@@ -205,7 +220,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/TimeCardApp.png',
+      media: [{ src: '/Portfolio/assets/uploads/TimeCardApp.png' }],
       year: null,
       sortOrder: 6
     },
@@ -222,7 +237,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/shipping_plugin.png',
+      media: [{ src: '/Portfolio/assets/uploads/shipping_plugin.png' }],
       year: null,
       sortOrder: 7
     },
@@ -239,7 +254,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/giftcardplugin.png',
+      media: [{ src: '/Portfolio/assets/uploads/giftcardplugin.png' }],
       year: null,
       sortOrder: 8
     },
@@ -259,7 +274,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/AEVData.png',
+      media: [{ src: '/Portfolio/assets/uploads/AEVData.png' }],
       year: null,
       sortOrder: 9
     },
@@ -275,7 +290,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/radar_simulation.gif',
+      media: [{ src: '/Portfolio/assets/uploads/radar_simulation.gif' }],
       year: null,
       sortOrder: 10
     },
@@ -291,7 +306,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/above_the_clouds.png',
+      media: [{ src: '/Portfolio/assets/uploads/above_the_clouds.png' }],
       year: null,
       sortOrder: 11
     },
@@ -307,7 +322,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/kirby-gameplay.gif',
+      media: [{ src: '/Portfolio/assets/uploads/kirby-gameplay.gif' }],
       year: null,
       sortOrder: 12
     },
@@ -327,7 +342,7 @@ export const resumeData = {
       ],
       githubUrl: null,
       liveUrl: null,
-      imageUrl: '/Portfolio/assets/uploads/card_game.gif',
+      media: [{ src: '/Portfolio/assets/uploads/card_game.gif' }],
       year: null,
       sortOrder: 13
     }

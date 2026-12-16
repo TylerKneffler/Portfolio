@@ -1,60 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import Hls from 'hls.js';
 import { useResumeData } from '../../hooks/useResumeData';
 import SpaceBackground from '../../components/Space/SpaceBackground';
+import ProjectMedia from '../../components/ProjectMedia';
 import { useGalaxyContext } from '../../contexts/GalaxyContext';
 import '../../styles/pages/public/home_page.css';
-
-function ProjectVideoPlayer({ videoUrl, thumbnailUrl, projectName }) {
-  const videoRef = useRef(null);
-  const hlsRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !playing) return;
-
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Safari — native HLS
-      video.src = videoUrl;
-      video.play().catch(() => {});
-    } else if (Hls.isSupported()) {
-      const hls = new Hls();
-      hlsRef.current = hls;
-      hls.loadSource(videoUrl);
-      hls.attachMedia(video);
-      hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-    }
-
-    return () => {
-      if (hlsRef.current) {
-        hlsRef.current.destroy();
-        hlsRef.current = null;
-      }
-    };
-  }, [playing, videoUrl]);
-
-  if (!playing) {
-    return (
-      <div className="project-video-thumbnail" onClick={() => setPlaying(true)} role="button" aria-label={`Play ${projectName} trailer`}>
-        {thumbnailUrl && <img src={thumbnailUrl} alt={`${projectName} trailer thumbnail`} />}
-        <div className="project-video-play-btn">&#9654; Watch Trailer</div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="project-video-player">
-      <video
-        ref={videoRef}
-        controls
-        muted
-        playsInline
-        style={{ width: '100%', display: 'block' }}
-      />
-    </div>
-  );
-}
 
 function Home() {
   // Get selected galaxies and active section from context
@@ -411,60 +360,11 @@ function Home() {
               return (
                 <div 
                   key={project.id || index} 
-                  className={`project-card full-width-card ${isVisible ? 'project-card-fade-in' : ''} ${!project.imageUrl && !project.videoUrl && !project.imageUrls?.length ? 'project-card-no-image' : ''}`}
+                  className={`project-card full-width-card ${isVisible ? 'project-card-fade-in' : ''}`}
                   data-item-id={projectId}
                   data-item-type="project"
                 >
-                {project.videoUrl ? (
-                  <div className="project-image">
-                    <ProjectVideoPlayer
-                      videoUrl={project.videoUrl}
-                      thumbnailUrl={project.videoThumbnailUrl}
-                      projectName={project.name}
-                    />
-                  </div>
-                ) : project.imageUrls && project.imageUrls.length > 0 ? (
-                  <div className="project-image project-image-gallery">
-                    {project.imageUrls.map((imageUrl, imageIndex) => (
-                      /\.(mp4|webm)$/i.test(imageUrl) ? (
-                        <video
-                          key={imageUrl}
-                          className="project-gallery-video"
-                          src={imageUrl}
-                          aria-label={`${project.name} preview ${imageIndex + 1}`}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          preload="auto"
-                        />
-                      ) : (
-                        <img
-                          key={imageUrl}
-                          src={imageUrl}
-                          alt={`${project.name} preview ${imageIndex + 1}`}
-                          loading="lazy"
-                        />
-                      )
-                    ))}
-                  </div>
-                ) : project.imageUrl && (
-                  <div className="project-image">
-                    <img 
-                      src={project.imageUrl} 
-                      alt={`${project.name} preview`}
-                      onError={(e) => {
-                        const img = e.target;
-                        img.style.display = 'none';
-                        const card = img.closest && img.closest('.project-card');
-                        if (card) {
-                          card.classList.add('project-card-no-image');
-                          card.setAttribute('data-image-missing', 'true');
-                        }
-                      }}
-                    />
-                  </div>
-                )}
+                <ProjectMedia media={project.media} projectName={project.name} />
                 <div className="project-content">
                   <div className="project-header">
                     <h3 className="project-title">
