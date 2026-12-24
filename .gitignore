@@ -2,3 +2,7 @@ node_modules
 build/
 # 1440p master; the site uses apocalypse_reel_fades_1080p.mp4
 public/assets/uploads/apocalypse_reel_fades.mp4
+
+# Large unused source media, kept locally only
+/public/assets/uploads/forest.gif
+/public/assets/uploads/grass-meadow.gif
