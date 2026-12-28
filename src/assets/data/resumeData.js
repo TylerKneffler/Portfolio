@@ -131,7 +131,7 @@ export const resumeData = {
     {
       id: 14,
       name: 'Custom Engine',
-      description: 'C++17 game engine and editor for Windows with DirectX 11, DirectX 12, and Vulkan renderers. The apocalypse scene shown here is an overgrown, abandoned Manhattan built on the engine, with its city layout based on real building data.',
+      description: 'C++17 game engine and editor for Windows with DirectX 11, DirectX 12, and Vulkan renderers. The apocalypse scene shown here is an overgrown, abandoned Manhattan built on the engine, with its city layout based on real building data. Two games are also in development on it: a real-time village-building card battler and a first- and third-person shooter.',
       technologies: ['C++', 'HLSL', 'DirectX 11', 'DirectX 12', 'Vulkan', 'CMake', 'Python'],
       highlights: [
         'Built three rendering backends (DirectX 11, DirectX 12, and Vulkan) behind a shared renderer interface, with GPU culling and instanced batching for dense scenes.',
@@ -140,7 +140,11 @@ export const resumeData = {
         'Developed a full editor with a scene hierarchy, prefabs, undo/redo, play mode, animation editing, performance tools, and portable game export.',
         'Added C++ gameplay scripting with hot reload and VS Code debugging.',
         'Integrated physics, cloth, and ragdolls (Bullet), skeletal animation with IK, GPU particles and fluids, and spatial audio.',
-        'Created debug views for inspecting triangles and meshes, shown in the second video.'
+        'Created debug views for inspecting triangles and meshes, shown in the second video.',
+        'Card battler: designed two asymmetric decks and more than 170 data-driven cards, with crafting, unit upgrade trees, raids, and a map of places to capture between the two villages.',
+        'Card battler: trained its computer players through self-play with an evolutionary search (CMA-ES), raising win rates over 500 unseen matches per deck from 26% to 59% (Kingdom) and from 48% to 69% (Goblin).',
+        'Shooter: built a full-body character controller with leaning, vaulting, crouching, and prone, plus simulated bullets with gravity and drag, procedural recoil, and weapon handling such as jams and chamber checks.',
+        'Shooter: made gunplay tunable while the game runs, with five presets that change handling, camera lens, lighting, and weather.'
       ],
       githubUrl: 'https://github.com/TylerKneffler/EngineProject',
       liveUrl: null,
@@ -155,6 +159,20 @@ export const resumeData = {
           src: '/Portfolio/assets/uploads/apocalypse_reel_views_1080p.mp4',
           poster: '/Portfolio/assets/uploads/posters/apocalypse_views.jpg',
           caption: 'Apocalypse scene, engine debug views'
+        },
+        {
+          src: '/Portfolio/assets/uploads/card_battler.mp4',
+          poster: '/Portfolio/assets/uploads/posters/card_battler.jpg',
+          caption: 'Card battler: building at a captured farm'
+        },
+        {
+          src: '/Portfolio/assets/uploads/card_battler_upgrades.jpg',
+          caption: 'Card battler: unit upgrade tree'
+        },
+        {
+          src: '/Portfolio/assets/uploads/fps_range.mp4',
+          poster: '/Portfolio/assets/uploads/posters/fps_range.jpg',
+          caption: 'Shooter: range and shoot house. Rifle and soldier by jeandiz, sight by makivic, gloves by Eve Bat Studios (CC BY 4.0, modified)'
         },
         {
           src: '/Portfolio/assets/uploads/forest_walk3.mp4',
