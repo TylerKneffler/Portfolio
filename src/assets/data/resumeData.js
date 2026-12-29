@@ -165,8 +165,8 @@ export const resumeData = {
           caption: 'Card battler: map'
         },
         {
-          src: '/Portfolio/assets/uploads/fps_reloads.mp4',
-          poster: '/Portfolio/assets/uploads/posters/fps_reloads.jpg',
+          src: '/Portfolio/assets/uploads/shooter_range.mp4',
+          poster: '/Portfolio/assets/uploads/posters/shooter_range.jpg',
           caption: 'Shooter'
         },
         {
