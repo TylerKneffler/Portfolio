@@ -5,6 +5,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useGalaxyContext } from '../contexts/GalaxyContext';
 import '../styles/components/header.css';
 
+const TIPS_MS = 8000;
+
 function Header() {
   const location = useLocation();
   const { generateNewGalaxies, activeSection, contentHidden, toggleContentHidden } = useGalaxyContext();
@@ -13,32 +15,24 @@ function Header() {
   const isHomePage = location.pathname === '/';
 
 
-  // Popup hint state: show transient message on page load
-  const [showPopup, setShowPopup] = useState(false);
+  // Both sky button tooltips show for a while on page load, then on hover/focus
+  const [showTips, setShowTips] = useState(true);
+  // Sky controls tooltip: on page load, and again when the portfolio is hidden
+  const [showControls, setShowControls] = useState(true);
 
   // Mobile menu state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    if (!isHomePage) return;
-    // Allow forcing the popup to show using ?galaxyPopup=1 in the URL (useful for testing)
-    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-    const forceShow = params && params.get('galaxyPopup') === '1';
+    const timer = setTimeout(() => setShowTips(false), TIPS_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
-    try {
-      // If user dismissed previously, don't show unless forced
-      const dismissed = localStorage.getItem('galaxyPopupDismissed');
-      if (dismissed && !forceShow) return;
-    } catch (e) {
-      // localStorage might be unavailable in some environments; fall back to showing by default
-    }
-
-    // Show until dismissed by the user (sticky)
-    setShowPopup(true);
-
-    // No automatic timeout; user must dismiss.
-    return undefined;
-  }, [isHomePage]);
+  useEffect(() => {
+    if (contentHidden) setShowControls(true);
+    const timer = setTimeout(() => setShowControls(false), TIPS_MS);
+    return () => clearTimeout(timer);
+  }, [contentHidden]);
 
   // Hide the page content (not the header) so the sky can be explored freely
   useEffect(() => {
@@ -51,10 +45,9 @@ function Header() {
     <>
       <button
         className="galaxy-btn"
-        onClick={() => { generateNewGalaxies(); setMobileMenuOpen(false); }}
-        title="Travel somewhere new"
+        onClick={() => { setShowTips(false); generateNewGalaxies(); setMobileMenuOpen(false); }}
         aria-label="Travel to a random place in space"
-        data-tip="Travel somewhere new"
+        data-tip={'Travel to a\nnew place'}
         tabIndex={tabIndex}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -68,11 +61,10 @@ function Header() {
       </button>
       <button
         className={`galaxy-btn${contentHidden ? ' is-active' : ''}`}
-        onClick={() => { toggleContentHidden(); setMobileMenuOpen(false); }}
-        title={contentHidden ? 'Show portfolio' : 'Hide portfolio'}
+        onClick={() => { setShowTips(false); toggleContentHidden(); setMobileMenuOpen(false); }}
         aria-label={contentHidden ? 'Show portfolio content' : 'Hide portfolio content to explore the sky'}
         aria-pressed={contentHidden}
-        data-tip={contentHidden ? 'Show portfolio' : 'Hide portfolio'}
+        data-tip={contentHidden ? 'Show the\nportfolio' : 'Hide the\nportfolio'}
         tabIndex={tabIndex}
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -84,11 +76,13 @@ function Header() {
     </>
   );
 
-  // Dismiss handler: hide popup and persist dismissal so it won't show again
-  const dismissPopup = () => {
-    setShowPopup(false);
-    try { localStorage.setItem('galaxyPopupDismissed', '1'); } catch (e) {}
-  };
+  const controlsTip = (
+    <div className={`sky-controls-tip${showControls ? ' is-visible' : ''}`}>
+      <div><b>Drag</b> to look around</div>
+      <div><b className="mouse-only">Click</b><b className="touch-only">Tap</b> anywhere to fly there</div>
+      <div className="mouse-only"><b>Esc</b> to return to Earth</div>
+    </div>
+  );
 
   // Section navigation links
   const sectionLinks = [
@@ -158,15 +152,9 @@ function Header() {
             ))}
           </ul>
           {isHomePage && (
-            <div className="galaxy-control">
+            <div className={`galaxy-control${showTips ? ' show-tips' : ''}`}>
               {skyButtons(mobileMenuOpen ? -1 : 0)}
-
-              {showPopup && (
-                <div className="galaxy-popup" role="status" aria-live="polite">
-                  <span>Tap the star to travel somewhere new</span>
-                  <button className="galaxy-popup__close" aria-label="Dismiss" onClick={dismissPopup}>×</button>
-                </div>
-              )}
+              {controlsTip}
             </div>
           )}
         </nav>
@@ -212,7 +200,7 @@ function Header() {
       {/* On small screens the two sky buttons float at the bottom right.
           Portalled to <body> so the header cannot clip or offset them. */}
       {isHomePage && !mobileMenuOpen && createPortal(
-        <div className="galaxy-control galaxy-control--floating">{skyButtons(0)}</div>,
+        <div className={`galaxy-control galaxy-control--floating${showTips ? ' show-tips' : ''}`}>{skyButtons(0)}{controlsTip}</div>,
         document.body
       )}
     </header>

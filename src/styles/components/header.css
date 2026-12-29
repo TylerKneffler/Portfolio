@@ -215,66 +215,101 @@
   display: block;
 }
 
-/* Tooltip for galaxy button */
+/* Sky button tooltips: below the button in the header, above it when floating.
+   Two short lines each, so both fit side by side. */
+.galaxy-btn::after,
+.galaxy-btn::before {
+  position: absolute;
+  top: calc(100% + 12px);
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
 .galaxy-btn::after {
   content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  background: rgba(0, 0, 0, 0.85);
-  color: #ffffff;
-  padding: 6px 8px;
+  right: 0;
+  padding: 7px;
   border-radius: 6px;
+  color: #111111;
   font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease, transform 0.12s ease;
+  line-height: 1.25;
+  text-align: center;
+  white-space: pre;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-  z-index: 1400;
 }
 
+/* The first tooltip starts further left, clear of the second */
+.galaxy-btn:first-child::after {
+  right: 14px;
+}
+
+/* Arrow */
 .galaxy-btn::before {
-  /* small arrow under the tooltip */
   content: "";
-  position: absolute;
-  bottom: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
+  left: calc(50% - 4px);
   width: 8px;
   height: 8px;
-  background: rgba(0, 0, 0, 0.85);
-  transform: translateX(-50%) rotate(45deg) translateY(6px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s ease, transform 0.12s ease;
-  z-index: 1400;
+  margin-top: -4px;
+  transform: rotate(45deg);
 }
 
-/* Show tooltip on hover, focus (keyboard), or active */
-.galaxy-btn:hover::after,
-.galaxy-btn:focus::after,
-.galaxy-btn:active::after,
-.galaxy-btn:focus-visible::after {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-.galaxy-btn:hover::before,
-.galaxy-btn:focus::before,
-.galaxy-btn:active::before,
+.show-tips .galaxy-btn::after,
+.show-tips .galaxy-btn::before,
+.galaxy-btn:focus-visible::after,
 .galaxy-btn:focus-visible::before {
   opacity: 1;
-  transform: translateX(-50%) rotate(45deg) translateY(0);
 }
 
-/* On small touch screens, rely on the native title attribute instead of CSS tooltip */
-@media (hover: none) and (pointer: coarse) {
-  .galaxy-btn::after,
-  .galaxy-btn::before {
+/* Not on touch, where hover sticks after a tap */
+@media (hover: hover) {
+  .galaxy-btn:hover::after,
+  .galaxy-btn:hover::before {
+    opacity: 1;
+  }
+}
+
+/* How to move around the sky; sits past the button tooltips */
+.sky-controls-tip {
+  position: absolute;
+  top: calc(100% + 64px);
+  right: -18px; /* the last button's right edge */
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.sky-controls-tip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sky-controls-tip .touch-only {
+  display: none;
+}
+
+@media (hover: none) {
+  .sky-controls-tip .touch-only {
+    display: inline;
+  }
+  .sky-controls-tip .mouse-only {
     display: none;
+  }
+  /* Touch only steers the sky while the portfolio is hidden */
+  body:not(.portfolio-hidden) .sky-controls-tip {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -295,54 +330,6 @@
   border: 0; padding: 0; margin: -1px;
 }
 
-/* Transient popup hint that appears near the galaxy button on page load */
-.galaxy-popup {
-  position: absolute;
-  /* sit under the star button, which is the first of the two round buttons */
-  right: 39px;
-  top: calc(100% + 8px);
-  transform: none;
-  /* more opaque white per request */
-  background: rgba(255,255,255,0.9);
-  color: #111;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 260px;
-  white-space: nowrap;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-  z-index: 1290;
-  animation: popupIn 240ms ease;
-}
-
-/* triangular pointer that points up-right toward the button */
-.galaxy-popup::after {
-  content: "";
-  position: absolute;
-  top: -6px; /* slightly above the popup */
-  right: 12px; /* near the popup's top-right corner */
-  width: 12px;
-  height: 12px;
-  background: rgba(255,255,255,0.9);
-  transform: rotate(45deg);
-  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
-  z-index: -1; /* place beneath the popup so the shadow looks correct */
-}
-
-.galaxy-popup__close {
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 2px 6px;
-}
-
-/* Make the close button area overlap under the right edge of the galaxy button */
 .galaxy-control {
   position: relative;
   display: flex;
@@ -368,34 +355,10 @@ body.portfolio-hidden footer {
   pointer-events: none !important;
 }
 
-.galaxy-popup__close {
-  color: #111;
-  background: transparent;
-  border: none;
-  font-size: 18px;
-  padding: 2px 6px;
-  margin-left: 6px;
-}
-
 .galaxy-control .galaxy-btn {
-  /* make the button sit overlapping the right edge of the popup */
   position: relative;
   z-index: 1300;
   margin-right: -18px;
-}
-
-/* Ensure popup sits above the header border and other elements */
-.galaxy-control .galaxy-popup {
-  z-index: 1290;
-}
-
-@keyframes popupIn {
-  from { opacity: 0; transform: translateY(-40%) scale(0.98); }
-  to { opacity: 1; transform: translateY(-50%) scale(1); }
-}
-
-@media (max-width: 768px) {
-  .galaxy-popup { right: 60px; font-size: 12px; padding: 8px 10px; }
 }
 
 /* Floating sky buttons: small screens only, bottom right */
@@ -414,6 +377,19 @@ body.portfolio-hidden footer {
   .galaxy-control--floating .galaxy-btn {
     margin-right: 0;
     background: rgba(20, 20, 24, 0.72);
+  }
+  .galaxy-control--floating .galaxy-btn::after,
+  .galaxy-control--floating .galaxy-btn::before {
+    top: auto;
+    bottom: calc(100% + 12px);
+  }
+  .galaxy-control--floating .galaxy-btn::before {
+    margin: 0 0 -4px;
+  }
+  .galaxy-control--floating .sky-controls-tip {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 64px);
   }
   .galaxy-control--floating .galaxy-btn.is-active {
     background: rgba(90, 90, 100, 0.8);
